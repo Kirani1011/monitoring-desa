@@ -1,0 +1,262 @@
+@media (max-width: 1366px) {
+  #app-content {
+    padding: var(--space-6, 24px);
+  }
+
+  .stat-card {
+    padding: var(--space-5, 20px);
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .data-table thead th,
+  .data-table tbody td {
+    padding: 10px 14px;
+  }
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-responsive table {
+    min-width: 820px;
+  }
+
+  .grid-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  #app-content {
+    padding: var(--space-5, 20px);
+  }
+
+  .stat-card {
+    padding: var(--space-4, 16px);
+  }
+
+  .stat-value {
+    font-size: 22px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .btn {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .data-table thead th,
+  .data-table tbody td {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .data-table thead th {
+    font-size: 11px;
+  }
+
+  .chart-canvas-wrap {
+    height: 240px;
+  }
+
+  .filter-bar {
+    padding: 12px 14px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 11px;
+    overflow: visible;
+  }
+
+  #appLayout {
+    display: block;
+    height: auto;
+    overflow: visible;
+    background: #FFFFFF;
+  }
+
+  .sidebar,
+  .app-header,
+  .filter-bar,
+  .btn,
+  button,
+  .btn-icon,
+  .btn-logout-sidebar,
+  .menu-toggle,
+  .toast-container,
+  .modal-overlay,
+  .no-print,
+  .sidebar-footer,
+  .header-actions,
+  .filter-actions,
+  .chart-container,
+  .chart-canvas-wrap {
+    display: none !important;
+  }
+
+  .main-wrapper {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  #app-content {
+    padding: 0;
+    margin: 0;
+    background: #FFFFFF;
+    overflow: visible;
+  }
+
+  .page-section {
+    display: block;
+    background: #FFFFFF;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .card,
+  .stat-card,
+  .table-wrapper,
+  .chart-container {
+    background: #FFFFFF;
+    border: 1px solid #000000;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .page-header {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #000000;
+  }
+
+  .page-header h2,
+  .card-header h3,
+  .stat-value {
+    color: #000000;
+  }
+
+  .data-table {
+    width: 100%;
+    border: 1px solid #000000;
+    border-collapse: collapse;
+    font-size: 10px;
+    page-break-inside: auto;
+  }
+
+  .data-table thead {
+    display: table-header-group;
+  }
+
+  .data-table thead th {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #000000;
+    padding: 6px 8px;
+    font-size: 10px;
+    text-align: left;
+  }
+
+  .data-table tbody td {
+    border: 1px solid #000000;
+    color: #000000;
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .data-table tbody tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  .data-table tbody tr:hover {
+    background: transparent;
+  }
+
+  .data-table .cell-nominal,
+  .data-table .cell-mono {
+    font-family: var(--font-mono);
+    color: #000000;
+  }
+
+  .badge {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+    font-size: 9px;
+    padding: 1px 6px;
+  }
+
+  .grid-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 10px;
+  }
+
+  .stat-label,
+  .stat-sub {
+    color: #000000;
+    font-size: 9px;
+  }
+
+  .stat-value {
+    font-size: 16px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #000000;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+
+  .table-responsive {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .table-responsive table {
+    min-width: 0;
+  }
+}
