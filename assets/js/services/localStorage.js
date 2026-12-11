@@ -106,15 +106,17 @@ function resetData() {
   initLocalStorage();
 }
 
+// --- GANTI BAGIAN INI ---
+let isLoggedInMemory = false;
+
 function setLoginStatus(isLoggedIn) {
-  if (typeof localStorage === "undefined") return;
-  localStorage.setItem(STORAGE_KEYS.AUTH, isLoggedIn ? "true" : "false");
+  isLoggedInMemory = isLoggedIn;
 }
 
 function getLoginStatus() {
-  if (typeof localStorage === "undefined") return false;
-  return localStorage.getItem(STORAGE_KEYS.AUTH) === "true";
+  return isLoggedInMemory;
 }
+// ------------------------
 
 if (typeof window !== "undefined") {
   window.initLocalStorage = initLocalStorage;
