@@ -13,11 +13,6 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
-
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body>
 
@@ -27,6 +22,7 @@
         <h1>Monitoring Dana Desa</h1>
         <p>Kabupaten Deli Serdang</p>
       </div>
+
       <form id="loginForm" class="login-form" novalidate>
         <div class="form-group">
           <label class="form-label" for="inputUsername">Username</label>
@@ -40,6 +36,7 @@
             required
           >
         </div>
+
         <div class="form-group">
           <label class="form-label" for="inputPassword">Password</label>
           <div class="input-group">
@@ -59,16 +56,19 @@
               aria-label="Tampilkan atau sembunyikan password"
               aria-pressed="false"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                 <circle cx="12" cy="12" r="3"></circle>
               </svg>
             </button>
           </div>
         </div>
+
         <div id="loginError" class="login-error hidden"></div>
+
         <button type="submit" class="btn btn-primary btn-block">Masuk</button>
       </form>
+
       <p class="login-hint">Gunakan akun simulasi: <code>admin</code> / <code>admin123</code></p>
     </div>
   </div>
@@ -144,7 +144,7 @@
         </div>
       </header>
 
-      <main id="appContent">
+      <main id="app-content">
         <section id="page-dashboard" class="page-section">
           <div id="dashboardContent"></div>
         </section>
@@ -167,5 +167,164 @@
   <div id="modalPenyaluran" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalPenyaluranTitle">
     <div class="modal-panel">
       <div class="modal-header">
-        <h3 id="modalPenyaluranTitle">Tambah Penyaluran</h3>
-        <button type="button" class="modal-close" data
+        <h3 id="modalPenyaluranTitle">Tambah Data Penyaluran</h3>
+        <button type="button" class="modal-close" aria-label="Tutup modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="formPenyaluran" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="inputNamaDesa">Nama Desa</label>
+              <input type="text" id="inputNamaDesa" name="namaDesa" class="form-input" placeholder="Contoh: Sei Mencirim" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inputKecamatan">Kecamatan</label>
+              <select id="inputKecamatan" name="kecamatan" class="form-select" required>
+                <option value="">Pilih Kecamatan</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inputNominal">Nominal (Rp)</label>
+              <input type="number" id="inputNominal" name="nominal" class="form-input" placeholder="Contoh: 100000000" min="1" step="1" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inputTanggal">Tanggal Penyaluran</label>
+              <input type="date" id="inputTanggal" name="tanggal" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inputBatch">Batch</label>
+              <select id="inputBatch" name="batch" class="form-select" required>
+                <option value="">Pilih Batch</option>
+                <option value="I">Batch I</option>
+                <option value="II">Batch II</option>
+                <option value="III">Batch III</option>
+                <option value="IV">Batch IV</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inputNomorPenyaluran">No. Penyaluran</label>
+              <input type="text" id="inputNomorPenyaluran" name="nomorPenyaluran" class="form-input" placeholder="Contoh: SIM-001" required>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="inputTahunAnggaran">Tahun Anggaran</label>
+              <input type="number" id="inputTahunAnggaran" name="tahunAnggaran" class="form-input" placeholder="Contoh: 2026" min="1900" max="2100" step="1" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-cancel" data-action="cancel">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalArsip" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalArsipTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalArsipTitle">Unggah Dokumen PDF</h3>
+        <button type="button" class="modal-close" aria-label="Tutup modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="formArsip" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="arsipNamaDesa">Nama Desa</label>
+              <select id="arsipNamaDesa" name="namaDesa" class="form-select" required>
+                <option value="">Pilih Desa</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="arsipJenisDokumen">Jenis Dokumen</label>
+              <select id="arsipJenisDokumen" name="jenisDokumen" class="form-select" required>
+                <option value="">Pilih Jenis</option>
+                <option value="APBDes">APBDes</option>
+                <option value="Laporan Realisasi Tahap I">Laporan Realisasi Tahap I</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="arsipTahun">Tahun Anggaran</label>
+              <input type="number" id="arsipTahun" name="tahunAnggaran" class="form-input" placeholder="Contoh: 2026" min="1900" max="2100" step="1" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="arsipTahap">Tahap</label>
+              <select id="arsipTahap" name="tahap" class="form-select" required>
+                <option value="">Pilih Tahap</option>
+                <option value="Tahap I">Tahap I</option>
+                <option value="Tahap II">Tahap II</option>
+                <option value="Tahap III">Tahap III</option>
+                <option value="Tahap IV">Tahap IV</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="arsipFile">File PDF (Maks. 5MB)</label>
+              <input type="file" id="arsipFile" name="file" class="form-input" accept=".pdf,application/pdf" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-cancel" data-action="cancel">Batal</button>
+          <button type="submit" class="btn btn-primary">Unggah</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="assets/vendor/chart.js"></script>
+  <script src="assets/vendor/xlsx.full.min.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="assets/vendor/jspdf.plugin.autotable.min.js"></script>
+
+  <script src="assets/js/data/seedData.js"></script>
+  <script src="assets/js/data/dummyDocuments.js"></script>
+
+  <script src="assets/js/utils/formatter.js"></script>
+  <script src="assets/js/utils/validator.js"></script>
+  <script src="assets/js/utils/helpers.js"></script>
+
+  <script src="assets/js/services/localStorage.js"></script>
+  <script src="assets/js/services/indexedDB.js"></script>
+  <script src="assets/js/services/documentService.js"></script>
+  <script src="assets/js/services/chartService.js"></script>
+  <script src="assets/js/services/pdfService.js"></script>
+  <script src="assets/js/services/importService.js"></script>
+  <script src="assets/js/services/exportService.js"></script>
+
+  <script src="assets/js/modules/dashboard.js"></script>
+  <script src="assets/js/modules/penyaluran.js"></script>
+  <script src="assets/js/modules/arsip.js"></script>
+  <script src="assets/js/modules/laporan.js"></script>
+
+  <script src="assets/js/core/state.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/navigation.js"></script>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
